@@ -1,0 +1,6 @@
+if {Flags.dumpster_ticker} == 0:
+	do Flags.increment("dumpster_ticker")
+	courier: It's a dumpster. Oh hey! There's one of our products...
+	courier: Yeah... not gonna read anything into that.
+else:
+	courier: Sorry, Reginald. No more eating trash, okay?

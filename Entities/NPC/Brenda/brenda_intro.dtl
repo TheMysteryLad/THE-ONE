@@ -1,0 +1,18 @@
+do Flags.increment("brenda_ticker")
+if {Flags.brenda_ticker} == 1.0:
+	brenda: Hello, Courier! Are you ready for your next delivery?
+	courier: Hit me, Brenda. I've got what it takes!
+	brenda: This delivery goes to a [color=blue]Lord Harold Oscar VII[color=default]. He lives on the upper levels of the East side. He has a red door, and holo-flowers in the window.
+	brenda: Remember, Alchemy Inc. cares. Never need a second dose!
+elif {Flags.brenda_ticker} == 3.0:
+	courier: So what does this medicine do, Brenda?
+	brenda: You know I can't answer that without violating Alchemy Inc.'s strict client confidentiality policy. Is there any other question I can answer for you?
+	courier: Ok, sure. What does... *reading label* anti-sell-fis-ees-um do?
+	brenda: Of course! Antiselphisezum helps patients who are suffering from memory loss, personality disorders, and delusions of grandeur.
+	brenda: If you know someone suffering from these symptoms, be sure and refer them to Alchemy Inc.
+	brenda: Alchemy Inc. loves to help! Say goodbye to your symptoms! Forever!
+	courier: Thanks, Brenda. You're a doll.
+else:
+	courier: Say, Brenda. Remind me where this delivery is going again?
+	brenda: This delivery goes to a [color=blue]Lord Harold Oscar VII[color=default]. He lives on the upper levels of the East side. He has a red door, and holo-flowers in the window.
+	brenda: Remember, Alchemy Inc. cares. Never need a second dose!

@@ -1,0 +1,43 @@
+[gd_scene load_steps=4 format=3 uid="uid://ddj0dvkugojhe"]
+
+[ext_resource type="Shader" uid="uid://pfkynhr7us6v" path="res://UI/Shaders/screen_transition.gdshader" id="1_ang30"]
+[ext_resource type="Script" uid="uid://dbiuv7b4t4dru" path="res://UI/SceneChanger/scene_changer.gd" id="1_eq3ht"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_eq3ht"]
+shader = ExtResource("1_ang30")
+shader_parameter/use_sprite_alpha = true
+shader_parameter/use_transition_texture = false
+shader_parameter/transition_type = 0
+shader_parameter/position = Vector2(0.5, 0.5)
+shader_parameter/invert = true
+shader_parameter/grid_size = Vector2(10, 5)
+shader_parameter/rotation_angle = 0.0
+shader_parameter/global_x_mirror = false
+shader_parameter/global_y_mirror = false
+shader_parameter/local_x_mirror = false
+shader_parameter/local_y_mirror = false
+shader_parameter/stagger = Vector2(0, 0)
+shader_parameter/cumulative_stagger_flip = false
+shader_parameter/cumulative_stagger = Vector2(0, 0)
+shader_parameter/stagger_frequency = Vector2i(2, 2)
+shader_parameter/flip_frequency = Vector2i(1, 1)
+shader_parameter/basic_feather = 0.0
+shader_parameter/use_mask_size = false
+shader_parameter/mask_size = Vector2(100, 100)
+shader_parameter/edges = 6
+shader_parameter/shape_feather = 0.1
+shader_parameter/sectors = 1
+shader_parameter/clock_feather = 0.0
+shader_parameter/progress = 0.0
+shader_parameter/progress_bias = Vector2(1, 1)
+
+[node name="SceneChanger" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_eq3ht")
+
+[node name="CoverBlack" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_eq3ht")
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

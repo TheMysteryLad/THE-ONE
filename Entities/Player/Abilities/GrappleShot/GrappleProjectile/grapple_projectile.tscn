@@ -1,0 +1,40 @@
+[gd_scene load_steps=5 format=3 uid="uid://bciujh2ygcy33"]
+
+[ext_resource type="Script" uid="uid://cpw801fbasrs" path="res://Entities/Player/Abilities/GrappleShot/GrappleProjectile/grapple_projectile.gd" id="1_8rk7l"]
+[ext_resource type="Texture2D" uid="uid://ffphshl6rjve" path="res://icon.svg" id="1_c3fnc"]
+
+[sub_resource type="Curve" id="Curve_8rk7l"]
+_limits = [-1.0, 1.0, 0.0, 1.0]
+_data = [Vector2(0, 0.00041246414), 0.0, 0.0, 0, 0, Vector2(0.08383685, 0.44556242), 0.0, 0.0, 0, 0, Vector2(0.17900302, -0.7570205), 0.0, 0.0, 0, 0, Vector2(0.2379154, 0.3167143), 0.0, 0.0, 0, 0, Vector2(0.3557402, -0.20258296), 0.0, 0.0, 0, 0, Vector2(0.5475831, 0.25814694), 0.0, 0.0, 0, 0, Vector2(0.81646526, -0.12058866), 0.0, 0.0, 0, 0, Vector2(1, 0.004702568), 0.0, 0.0, 0, 0]
+point_count = 8
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gyajx"]
+radius = 32.0
+
+[node name="GrappleBase" type="RayCast2D"]
+collision_mask = 3
+script = ExtResource("1_8rk7l")
+slack_rope_curve = SubResource("Curve_8rk7l")
+
+[node name="GrappleProjectile" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GrappleProjectile"]
+shape = SubResource("CircleShape2D_gyajx")
+
+[node name="Grapple" type="Sprite2D" parent="GrappleProjectile"]
+visible = false
+position = Vector2(-2.3841858e-07, 1.9073486e-06)
+scale = Vector2(0.37500003, 0.37500003)
+texture = ExtResource("1_c3fnc")
+
+[node name="DebugTargetVisual" type="Sprite2D" parent="."]
+visible = false
+modulate = Color(1, 0, 1, 1)
+scale = Vector2(0.12499999, -0.125)
+texture = ExtResource("1_c3fnc")
+
+[node name="GrappleLine" type="Line2D" parent="."]
+width = 15.0
+default_color = Color(0.9044667, 0.00013149322, 0.7447385, 1)
+begin_cap_mode = 2
+end_cap_mode = 2

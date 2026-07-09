@@ -1,0 +1,72 @@
+[gd_scene load_steps=8 format=3 uid="uid://vw01mv5j5k5"]
+
+[ext_resource type="Texture2D" uid="uid://bfcnxqh6dauql" path="res://Entities/NPC/ShadyGuy/frog1.png" id="1_4ndw5"]
+[ext_resource type="Script" uid="uid://dkobp66jxplfv" path="res://Entities/NPC/ShadyGuy/shady_frog.gd" id="1_cw3be"]
+[ext_resource type="Texture2D" uid="uid://ci40186wg21a2" path="res://Entities/Player/Sprites/Particles/dust.png" id="2_6yqu6"]
+[ext_resource type="Texture2D" uid="uid://586j6chkxp3f" path="res://Entities/NPC/ShadyGuy/frog2.png" id="2_hwi1a"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_57b8m"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_4ndw5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_hwi1a")
+}],
+"loop": false,
+"name": &"Frogge",
+"speed": 2.0
+}]
+
+[sub_resource type="Curve" id="Curve_cw3be"]
+_limits = [-1.0, 1.0, 0.0, 1.0]
+_data = [Vector2(0, 0.0063306093), 0.0, 0.0, 0, 0, Vector2(0.11176471, -0.13997662), 0.0, 0.0, 0, 0, Vector2(0.20352942, 0.10996485), 0.0, 0.0, 0, 0, Vector2(0.29294118, -0.07291913), 0.0, 0.0, 0, 0, Vector2(0.43176472, 0.07338798), 0.0, 0.0, 0, 0, Vector2(0.57058823, -0.079015255), 0.0, 0.0, 0, 0, Vector2(0.70941174, 0.036811233), 0.0, 0.0, 0, 0, Vector2(0.7705882, -0.011957765), 0.0, 0.0, 0, 0, Vector2(0.8952941, 0.042907357), 0.0, 0.0, 0, 0, Vector2(0.9988235, 0.0063306093), 0.0, 0.0, 0, 0]
+point_count = 10
+
+[sub_resource type="Curve" id="Curve_6tg3h"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.04579208, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="ShadyFrog" type="AnimatedSprite2D"]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_57b8m")
+animation = &"Frogge"
+autoplay = "Frogge"
+frame = 1
+frame_progress = 1.0
+offset = Vector2(0, -156.675)
+script = ExtResource("1_cw3be")
+slack_rope_curve = SubResource("Curve_cw3be")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+offset_left = -45.0
+offset_top = -105.0
+offset_right = 50.0
+
+[node name="Tongue" type="Line2D" parent="."]
+show_behind_parent = true
+position = Vector2(25, 85)
+points = PackedVector2Array(-7, -187, -7, -223)
+width = 20.0
+default_color = Color(1, 0.3032247, 0.5588524, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+position = Vector2(5, -53)
+emitting = false
+amount = 16
+texture = ExtResource("2_6yqu6")
+one_shot = true
+explosiveness = 0.94
+emission_shape = 1
+emission_sphere_radius = 46.96
+spread = 180.0
+gravity = Vector2(0, 762.31)
+initial_velocity_min = 13.64
+initial_velocity_max = 463.64
+scale_amount_curve = SubResource("Curve_6tg3h")
+color = Color(0.42000002, 1, 0.9516666, 1)

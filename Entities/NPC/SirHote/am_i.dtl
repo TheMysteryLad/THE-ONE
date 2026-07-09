@@ -1,0 +1,9 @@
+courier: ... Lord Oscar?
+do Flags.increment("sir_hote_slump_ticker")
+sir_hote: ... \
+Am I?
+courier: Lord Oscar? Let's get you inside. What do you say?
+sir_hote: Did I complete my quest? I feel like I lost something... but I don't remember what it was.
+courier: I'm afraid I missed most of your quest. But what I did see was quite legendary.
+courier: Come on inside. I've got some medicine that will help you with your memory.
+sir_hote: Thank you, friend. You're a good boy.

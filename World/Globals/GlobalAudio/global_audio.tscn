@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://ld16hdebqy2x"]
+
+[ext_resource type="Script" uid="uid://yn2nuxgjpp7j" path="res://World/Globals/GlobalAudio/global_audio.gd" id="1_xg55x"]
+[ext_resource type="AudioStream" uid="uid://bi7f4tpif48gi" path="res://AUDIO/MUSIC/z- aq music 2_final.mp3" id="2_0jobq"]
+[ext_resource type="AudioStream" uid="uid://b6c50w8h880tl" path="res://AUDIO/MUSIC/z- aq sfx_ambiance1.mp3" id="3_kyk7y"]
+
+[node name="GlobalAudio" type="Node2D"]
+process_mode = 3
+script = ExtResource("1_xg55x")
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_0jobq")
+bus = &"Music"
+
+[node name="Ambience" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_kyk7y")
+bus = &"SFX"

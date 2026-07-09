@@ -1,0 +1,52 @@
+[gd_scene load_steps=3 format=3 uid="uid://c5gh1gis4tu02"]
+
+[ext_resource type="Script" uid="uid://chfb2bmnaxf4w" path="res://Entities/NPC/npc.gd" id="1_toiml"]
+[ext_resource type="Theme" uid="uid://dlgqo0dvkb4y7" path="res://UI/Menus/MainMenuTheme.tres" id="2_jn5u5"]
+
+[node name="NPC" type="Area2D"]
+script = ExtResource("1_toiml")
+
+[node name="Talk" type="Label" parent="."]
+offset_left = -64.0
+offset_top = -256.0
+offset_right = 63.999954
+offset_bottom = -220.99997
+pivot_offset = Vector2(86.01, 0)
+theme = ExtResource("2_jn5u5")
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.35686275)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 2
+text = "Talk"
+horizontal_alignment = 1
+metadata/_edit_group_ = true
+
+[node name="Talk3" type="Label" parent="Talk"]
+modulate = Color(0, 0.61666656, 1, 1)
+layout_mode = 0
+offset_left = -48.0
+offset_right = 79.999954
+offset_bottom = 39.0
+pivot_offset = Vector2(86.01, 0)
+theme = ExtResource("2_jn5u5")
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.35686275)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 2
+text = "~"
+horizontal_alignment = 1
+
+[node name="Talk2" type="Label" parent="Talk"]
+modulate = Color(0, 0.61666656, 1, 1)
+layout_mode = 0
+offset_left = 48.0
+offset_right = 175.99995
+offset_bottom = 39.0
+pivot_offset = Vector2(86.01, 0)
+theme = ExtResource("2_jn5u5")
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.35686275)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 2
+text = "~"
+horizontal_alignment = 1
+
+[connection signal="body_entered" from="." to="." method="_on_can_talk_zone_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_can_talk_zone_body_exited"]

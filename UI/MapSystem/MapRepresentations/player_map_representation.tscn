@@ -1,0 +1,17 @@
+[gd_scene load_steps=2 format=3 uid="uid://bv0n8gfs6f5gw"]
+
+[ext_resource type="Texture2D" uid="uid://ffphshl6rjve" path="res://icon.svg" id="1_ol1f5"]
+
+[node name="PlayerMapRepresentation" type="TextureRect"]
+offset_right = 64.0
+offset_bottom = 64.0
+expand_mode = 1
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -40.0
+offset_top = -40.0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_ol1f5")
+expand_mode = 1

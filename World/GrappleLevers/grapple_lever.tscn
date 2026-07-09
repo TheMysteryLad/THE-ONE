@@ -1,0 +1,106 @@
+[gd_scene load_steps=12 format=3 uid="uid://dxe2emn4s54ds"]
+
+[ext_resource type="Script" uid="uid://c8l1lkgars7jq" path="res://World/GrappleLevers/grapple_lever.gd" id="1_2lou5"]
+[ext_resource type="Texture2D" uid="uid://c43yyo1bx4aif" path="res://World/GrappleLevers/grapleva2.png" id="2_phsr5"]
+[ext_resource type="Texture2D" uid="uid://bih3s7pd5rkjv" path="res://World/GrappleLevers/grapleva3.png" id="3_o0j1h"]
+[ext_resource type="Texture2D" uid="uid://dfniqkph67bcf" path="res://World/GrappleLevers/grapleva.png" id="4_stk60"]
+[ext_resource type="Texture2D" uid="uid://eccapyo4qwed" path="res://Entities/Player/Sprites/Particles/dust2.png" id="5_imv4l"]
+[ext_resource type="AudioStream" uid="uid://dsw5so0gl0dy7" path="res://AUDIO/SFX/z- AQflutterjump.wav" id="6_phsr5"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_se2g3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_phsr5")
+}, {
+"duration": 3.0,
+"texture": ExtResource("3_o0j1h")
+}],
+"loop": false,
+"name": &"Flip",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_stk60")
+}],
+"loop": true,
+"name": &"Off",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_o0j1h")
+}],
+"loop": true,
+"name": &"On",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s8cyd"]
+size = Vector2(116.18145, 42)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vxelx"]
+size = Vector2(135.76451, 96.16655)
+
+[sub_resource type="Curve" id="Curve_478yv"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.12043796, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.66537166), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_xlcgp"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="GrappleLever" type="StaticBody2D"]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_2lou5")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(8, -40)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_se2g3")
+animation = &"Off"
+autoplay = "Off"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-8, -48)
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_s8cyd")
+
+[node name="FlipZone" type="Area2D" parent="."]
+position = Vector2(-560, -136)
+collision_priority = 10.345
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FlipZone"]
+position = Vector2(540, 99.99999)
+rotation = -0.7853982
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_vxelx")
+debug_color = Color(0.51642394, 0.42067003, 1, 0.41960785)
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+position = Vector2(-16, -64)
+emitting = false
+amount = 18
+texture = ExtResource("5_imv4l")
+one_shot = true
+explosiveness = 0.91
+emission_shape = 3
+emission_rect_extents = Vector2(59.12, 23.175)
+direction = Vector2(0, -1)
+gravity = Vector2(0, 0)
+initial_velocity_min = 111.61
+initial_velocity_max = 111.61
+angular_velocity_min = -270.0
+angular_velocity_max = 289.29
+angle_min = -720.0
+angle_max = 720.0
+scale_amount_min = 0.5
+scale_amount_max = 0.5
+scale_amount_curve = SubResource("Curve_478yv")
+color_ramp = SubResource("Gradient_xlcgp")
+
+[node name="Hit" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_phsr5")
+
+[connection signal="body_entered" from="FlipZone" to="." method="_on_flip_zone_body_entered"]

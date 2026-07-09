@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://ceyaumutk4n00"]
+
+[sub_resource type="Gradient" id="Gradient_75iln"]
+colors = PackedColorArray(1, 0, 0, 1, 1, 0.5176471, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_fjo1f"]
+gradient = SubResource("Gradient_75iln")
+fill_to = Vector2(0, 1)
+
+[node name="DoorMapRepresentation" type="TextureRect"]
+anchors_preset = -1
+anchor_right = 0.021000002
+offset_right = -24.192001
+texture = SubResource("GradientTexture2D_fjo1f")
+expand_mode = 1

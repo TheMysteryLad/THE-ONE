@@ -1,0 +1,12 @@
+if {Flags.kiosk_ticker} == 0:
+	do Flags.increment("kiosk_ticker")
+	kiosk: Hello, Happy Alchemy Inc. Customer! Are you tired of being a slave of gravity? Are you tired of only walking on the ground?
+	courier: Not really.
+	kiosk: Well, now you can walk on walls, too! 
+	kiosk: For the all-time-low price of 10 skaels, you can take a dose of Stikounum, and you too can walk on walls! The Skyscrapers are the limit!
+	courier: Yeah, ok. Sure. Whatever.
+	kiosk: Thank you for your purchase!
+	kiosk: Remember, Alchemy Inc. cares! Never need a second dose!
+else:
+	kiosk: Remember, with great power comes great responsibility!
+	courier: If you say so.

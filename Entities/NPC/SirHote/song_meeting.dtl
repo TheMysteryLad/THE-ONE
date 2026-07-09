@@ -1,0 +1,25 @@
+if {Flags.hote_mount_enc_ticker} == 0.0:
+	do Flags.increment("hote_mount_enc_ticker")
+	sir_hote: Ho there, Courier! Fine day to be out, isn't it?
+	courier: Quite so, good sir! What's brings you to Main Street on such a fine day?
+	sir_hote: I am the Great Sir Donkey Hote, and I am on a quest to find my missing mount. I don't suppose you've seen him anywhere, have you?
+	courier: I don't think I have. What does he look like?
+	sir_hote: Alas! You would know him on sight, should you come across him. Fear not! I'm sure I shall find him again. Let us quest onward!
+elif {Flags.hote_mount_enc_ticker}  ==  1:
+	do Flags.increment("hote_mount_enc_ticker")
+	courier: I'm afraid I can't join you in your search, good Sir Hote, though your quest sounds like a noble one. I have my own quest to attend to.
+	courier: Perhaps we'll meet again on our respective journeys.
+	sir_hote: I hope so, my young squire. And what is your name and quest, that I may sing of your adventures as I continue on in my pursuit?
+	courier: Me? I'm just your friendly, neighborhood courier, off to deliver medicines to the sick. Do you know Lord Oscar?
+	sir_hote: I'm sorry to say I don't, though the name does sound familiar.\
+In any case, I wish you well on your venture!
+	sir_hote: And give my kindest regards to Lord Oscar.
+	courier: Will do! Good luck, Sir Hote!
+elif {Flags.hote_mount_enc_ticker}   ==   2:
+	if {Flags.hote_love_enc_ticker}   > 0:
+		do Flags.increment("hote_mount_enc_ticker")
+		courier: Did you find a flower suitable for your true love, good sir?
+		sir_hote: My true love? I'm afraid you must have me confused with another. I am not sweet on any specific young lady. Though I'm sure many are sweet on me! Ho ho!
+		courier: Oh. My bad. I hope you find your mount, then.
+elif {Flags.hote_mount_enc_ticker}   ==   3:
+	sir_hote: Do I have a true love?

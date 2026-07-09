@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://cqu2qedxani65"]
+
+[ext_resource type="Script" uid="uid://botax31qvlsqr" path="res://World/Door/door_marker.gd" id="1_2ukb3"]
+
+[node name="DoorMarker" type="ColorRect" groups=["DoorMarker"]]
+offset_right = 128.0
+offset_bottom = 448.0
+script = ExtResource("1_2ukb3")

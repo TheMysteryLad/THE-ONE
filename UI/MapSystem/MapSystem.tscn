@@ -1,0 +1,44 @@
+[gd_scene load_steps=9 format=3 uid="uid://clsfy73mfd3i3"]
+
+[ext_resource type="Script" uid="uid://kc5g6ffnx6hc" path="res://UI/MapSystem/map_system.gd" id="1_na87p"]
+[ext_resource type="Shader" uid="uid://bde6a7omqisbj" path="res://UI/Shaders/blur.gdshader" id="2_ruhow"]
+[ext_resource type="Script" uid="uid://bvofvr14wxh7c" path="res://UI/MapSystem/map_builder.gd" id="3_hkfww"]
+[ext_resource type="PackedScene" uid="uid://bl4eoul5lfrs7" path="res://UI/MapSystem/MapRepresentations/map_room_representation.tscn" id="4_52f12"]
+[ext_resource type="PackedScene" uid="uid://bv0n8gfs6f5gw" path="res://UI/MapSystem/MapRepresentations/player_map_representation.tscn" id="5_cme47"]
+[ext_resource type="PackedScene" uid="uid://cxpl2jfv2rdke" path="res://UI/MapSystem/MapRepresentations/map_room_outline.tscn" id="6_7ywvf"]
+[ext_resource type="PackedScene" uid="uid://ceyaumutk4n00" path="res://UI/MapSystem/MapRepresentations/door_map_representation.tscn" id="7_ymjn3"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hkfww"]
+shader = ExtResource("2_ruhow")
+shader_parameter/blur_amount = 0.0
+
+[node name="MapSystem" type="CanvasLayer"]
+script = ExtResource("1_na87p")
+
+[node name="BlurBG" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_hkfww")
+offset_left = -96.0
+offset_top = -40.0
+offset_right = 1208.0
+offset_bottom = 744.0
+mouse_filter = 2
+metadata/_edit_lock_ = true
+
+[node name="DarkBG" type="ColorRect" parent="."]
+offset_left = -104.0
+offset_top = -80.0
+offset_right = 1248.0
+offset_bottom = 760.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.64705884)
+metadata/_edit_lock_ = true
+
+[node name="MapBuilder" type="TextureRect" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+script = ExtResource("3_hkfww")
+map_room_rep = ExtResource("4_52f12")
+player_room_rep = ExtResource("5_cme47")
+room_outline = ExtResource("6_7ywvf")
+door_rep = ExtResource("7_ymjn3")

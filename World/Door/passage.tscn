@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://sru1w6pos563"]
+
+[ext_resource type="Script" uid="uid://d3elragc3durc" path="res://World/Door/passage.gd" id="1_4l6op"]
+[ext_resource type="PackedScene" uid="uid://cqu2qedxani65" path="res://World/Door/door_marker.tscn" id="2_dgqni"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iiaw0"]
+size = Vector2(117, 445)
+
+[node name="Passage" type="Area2D"]
+script = ExtResource("1_4l6op")
+
+[node name="DoorMarker" parent="." instance=ExtResource("2_dgqni")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(61.5, 225.5)
+shape = SubResource("RectangleShape2D_iiaw0")
+
+[node name="LeftOrTop" type="Marker2D" parent="."]
+position = Vector2(-128, 384)
+
+[node name="RightOrBottom" type="Marker2D" parent="."]
+position = Vector2(256, 384)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

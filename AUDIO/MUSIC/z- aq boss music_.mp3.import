@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bboyicqkhohdt"
+path="res://.godot/imported/z- aq boss music_.mp3-7ca1447e780e8fe117813b01ff4486e3.mp3str"
+
+[deps]
+
+source_file="res://AUDIO/MUSIC/z- aq boss music_.mp3"
+dest_files=["res://.godot/imported/z- aq boss music_.mp3-7ca1447e780e8fe117813b01ff4486e3.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

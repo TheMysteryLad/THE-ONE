@@ -1,0 +1,10 @@
+[gd_resource type="GradientTexture2D" load_steps=2 format=3 uid="uid://cn4n0div65lmf"]
+
+[sub_resource type="Gradient" id="Gradient_st4wp"]
+offsets = PackedFloat32Array(0, 0.5952381)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[resource]
+gradient = SubResource("Gradient_st4wp")
+fill = 1
+fill_from = Vector2(0.5, 0.5)

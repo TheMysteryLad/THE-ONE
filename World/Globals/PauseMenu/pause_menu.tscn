@@ -1,0 +1,51 @@
+[gd_scene load_steps=5 format=3 uid="uid://kx8hbdqtma8b"]
+
+[ext_resource type="Script" uid="uid://crfahl2bmr74h" path="res://World/Globals/PauseMenu/pause_menu.gd" id="1_26ujd"]
+[ext_resource type="PackedScene" uid="uid://dunx4keosigd" path="res://UI/Menus/SettingsMenu/settings_menu.tscn" id="1_b6mkm"]
+[ext_resource type="PackedScene" uid="uid://hafmcq74cyou" path="res://UI/Menus/JuicyButton/juicy_button.tscn" id="2_a0x7r"]
+[ext_resource type="FontFile" uid="uid://cdx8v66whp2rs" path="res://UI/Fonts/vinque antique bd.otf" id="2_euf2j"]
+
+[node name="PauseMenu" type="Node2D"]
+process_mode = 3
+script = ExtResource("1_26ujd")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = 15
+
+[node name="Continue" parent="CanvasLayer" instance=ExtResource("2_a0x7r")]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -256.0
+offset_top = -104.0
+offset_right = -16.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/outline_size = 11
+theme_override_fonts/font = ExtResource("2_euf2j")
+theme_override_font_sizes/font_size = 37
+text = "Continue"
+flat = true
+
+[node name="Main Menu" parent="CanvasLayer" instance=ExtResource("2_a0x7r")]
+offset_left = 576.0
+offset_top = 544.0
+offset_right = 816.0
+offset_bottom = 607.0
+theme_override_constants/outline_size = 11
+theme_override_fonts/font = ExtResource("2_euf2j")
+theme_override_font_sizes/font_size = 37
+text = "Main Menu"
+flat = true
+load_scene = "uid://d32vpnmrs3o2k"
+
+[node name="SettingsMenu" parent="CanvasLayer" instance=ExtResource("1_b6mkm")]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1152.0
+offset_bottom = 520.0
+
+[connection signal="pressed" from="CanvasLayer/Continue" to="." method="_on_continue_pressed"]

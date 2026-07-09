@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bkppexwhxjmje"]
+
+[ext_resource type="Script" uid="uid://cmq8hy14yxsnv" path="res://World/TimeGateSwitch/holo_flower_lock.gd" id="1_8yfk8"]
+
+[node name="HoloFlowerLock" type="Node2D"]
+script = ExtResource("1_8yfk8")

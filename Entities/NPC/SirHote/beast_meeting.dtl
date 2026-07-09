@@ -1,0 +1,18 @@
+if {Flags.hote_love_enc_ticker}  ==  0:
+	do Flags.increment("hote_love_enc_ticker")
+	courier: Hello, good sir! What are you doing here?
+	sir_hote: Good day to you, young master! I have vanquished this great hulking beast. He was a worthy foe, but no match for the great Sir Donkey Hote! The battle was legendary!
+	courier: So I gather. I'm sorry I missed it. What brings you to this part of the city?
+	sir_hote: My quest, naturally! I'm searching for a beautiful flower for my true love! You haven't seen one, have you?
+	courier: I don't think so. Are you looking for a specific flower?
+	sir_hote: Alas! You would know immediately if you saw one beautiful enough for my love.
+	courier: Well, I suppose I'll have to let you know if I see one. Good day to you, Sir Hote.
+else:
+	if {Flags.hote_mount_enc_ticker} > 0:
+		do Flags.increment("hote_love_enc_ticker")
+		if {Flags.hote_love_enc_ticker}  ==  2:
+			courier: Did you find your mount, good Sir Hote?
+			sir_hote: My mount? I'm afraid you must have me confused with another. I have never ridden a mount.
+			courier: Oh. My bad. Well, I hope you find your flower!
+		else:
+			sir_hote: Do I have a mount?

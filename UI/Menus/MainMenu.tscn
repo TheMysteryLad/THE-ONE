@@ -1,0 +1,228 @@
+[gd_scene load_steps=10 format=3 uid="uid://d32vpnmrs3o2k"]
+
+[ext_resource type="Script" uid="uid://cjau3q8kd0q5e" path="res://UI/Menus/main_menu.gd" id="1_oa788"]
+[ext_resource type="Theme" uid="uid://dlgqo0dvkb4y7" path="res://UI/Menus/MainMenuTheme.tres" id="1_p5acq"]
+[ext_resource type="PackedScene" uid="uid://hafmcq74cyou" path="res://UI/Menus/JuicyButton/juicy_button.tscn" id="2_0cgh2"]
+[ext_resource type="Texture2D" uid="uid://cn4n0div65lmf" path="res://UI/Menus/radial_gradient.tres" id="3_fdfwc"]
+[ext_resource type="PackedScene" uid="uid://dunx4keosigd" path="res://UI/Menus/SettingsMenu/settings_menu.tscn" id="4_p5acq"]
+[ext_resource type="AudioStream" uid="uid://bboyicqkhohdt" path="res://AUDIO/MUSIC/z- aq boss music_.mp3" id="6_0fipa"]
+
+[sub_resource type="Gradient" id="Gradient_p5acq"]
+colors = PackedColorArray(2.5027991e-06, 0.97371894, 0.93425375, 1, 0.24149862, 0.46094376, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_fdfwc"]
+gradient = SubResource("Gradient_p5acq")
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Curve" id="Curve_fdfwc"]
+_limits = [-1.0, 1.0, 0.0, 1.0]
+_data = [Vector2(0, -1), 0.0, 0.0, 0, 0, Vector2(0.55222607, -0.65607893), 2.1321657, 2.1321657, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_p5acq")
+script = ExtResource("1_oa788")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+modulate = Color(0.5, 0.5, 0.5, 1)
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_fdfwc")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+position = Vector2(584, 696)
+amount = 16
+texture = ExtResource("3_fdfwc")
+lifetime = 1.72
+preprocess = 1.76
+speed_scale = 0.5
+emission_shape = 3
+emission_rect_extents = Vector2(700, 1)
+direction = Vector2(0, -1)
+spread = 67.13
+gravity = Vector2(0, -500)
+initial_velocity_max = 336.07
+scale_amount_min = 0.3
+scale_amount_max = 1.5
+color = Color(0.44, 1, 0.44, 1)
+hue_variation_min = -1.0
+hue_variation_curve = SubResource("Curve_fdfwc")
+
+[node name="Nested" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Menu" type="Control" parent="Nested"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="Nested/Menu"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = -48.0
+offset_bottom = 222.0
+grow_horizontal = 2
+theme_override_colors/font_shadow_color = Color(0.07150001, 0, 0.33, 0.6117647)
+theme_override_constants/shadow_offset_x = 6
+theme_override_constants/shadow_offset_y = 5
+theme_override_font_sizes/font_size = 63
+text = "APOTHECARY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label3" type="Label" parent="Nested/Menu"]
+modulate = Color(0.1833334, 0, 1, 1)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 280.0
+offset_top = 48.0
+offset_right = -827.0
+offset_bottom = 132.0
+grow_horizontal = 2
+theme_override_colors/font_shadow_color = Color(0.07150001, 0, 0.33, 0.6117647)
+theme_override_constants/shadow_offset_x = 6
+theme_override_constants/shadow_offset_y = 5
+theme_override_font_sizes/font_size = 63
+text = "~"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label4" type="Label" parent="Nested/Menu"]
+modulate = Color(0.1833334, 0, 1, 1)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 824.0
+offset_top = 48.0
+offset_right = -283.0
+offset_bottom = 132.0
+grow_horizontal = 2
+theme_override_colors/font_shadow_color = Color(0.07150001, 0, 0.33, 0.6117647)
+theme_override_constants/shadow_offset_x = 6
+theme_override_constants/shadow_offset_y = 5
+theme_override_font_sizes/font_size = 63
+text = "~"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="Nested/Menu"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 96.0
+offset_bottom = 256.0
+grow_horizontal = 2
+theme_override_colors/font_shadow_color = Color(0.07150001, 0, 0.33, 0.6117647)
+theme_override_constants/shadow_offset_x = 6
+theme_override_constants/shadow_offset_y = 5
+theme_override_font_sizes/font_size = 132
+text = "QUEST"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Options" type="VBoxContainer" parent="Nested/Menu"]
+custom_minimum_size = Vector2(-6.345, 0)
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -149.0
+offset_top = 360.0
+offset_right = 149.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="NewGame" parent="Nested/Menu/Options" instance=ExtResource("2_0cgh2")]
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../Quit")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../Continue")
+text = "New Game
+"
+load_scene = "uid://bnottuformspu"
+
+[node name="Continue" parent="Nested/Menu/Options" instance=ExtResource("2_0cgh2")]
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../NewGame")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../Settings")
+disabled = true
+text = "Continue"
+load_scene = "uid://bnottuformspu"
+attempt_load_game = true
+
+[node name="Settings" parent="Nested/Menu/Options" instance=ExtResource("2_0cgh2")]
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../Continue")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../Quit")
+text = "Settings"
+
+[node name="Quit" parent="Nested/Menu/Options" instance=ExtResource("2_0cgh2")]
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../Settings")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../NewGame")
+text = "Quit"
+
+[node name="BackToMain" type="Button" parent="Nested"]
+layout_mode = 0
+offset_left = 1648.0
+offset_top = 592.0
+offset_right = 1808.0
+offset_bottom = 623.0
+focus_neighbor_left = NodePath(".")
+focus_neighbor_right = NodePath(".")
+text = "Main Menu"
+
+[node name="SettingsMenu" parent="Nested" instance=ExtResource("4_p5acq")]
+layout_mode = 0
+offset_left = 1216.0
+offset_top = 8.0
+offset_right = 2240.0
+offset_bottom = 593.0
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+position = Vector2(88, -56)
+scale = Vector2(28, 22.906252)
+texture = ExtResource("3_fdfwc")
+metadata/_edit_lock_ = true
+
+[node name="MenuMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_0fipa")
+volume_db = -5.288
+pitch_scale = 0.55
+bus = &"Music"
+
+[connection signal="pressed" from="Nested/Menu/Options/NewGame" to="." method="_on_new_game_pressed"]
+[connection signal="pressed" from="Nested/Menu/Options/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="Nested/Menu/Options/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="Nested/BackToMain" to="." method="_on_back_to_main_pressed"]

@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://brw6r7uh17ebi"]
+
+[ext_resource type="Script" uid="uid://cwr4aytdi4vhq" path="res://Levels/UpdatedRooms/black_screen_hote_transform.gd" id="1_m8bcb"]
+[ext_resource type="Resource" uid="uid://cvoy7mk46voej" path="res://Entities/NPC/SirHote/much_better.dtl" id="2_qul33"]
+
+[node name="BlackScreenHoteTransform" type="Node2D"]
+script = ExtResource("1_m8bcb")
+dialogue = ExtResource("2_qul33")
+where_to = "uid://tdd0xnou6sq3"
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = -40.0
+offset_top = -32.0
+offset_right = 1192.0
+offset_bottom = 760.0
+color = Color(0, 0, 0, 1)

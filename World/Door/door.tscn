@@ -1,0 +1,59 @@
+[gd_scene load_steps=4 format=3 uid="uid://1nvbpis6ox6i"]
+
+[ext_resource type="Script" uid="uid://ca1d8fi46kv62" path="res://World/Door/door.gd" id="1_41dy2"]
+[ext_resource type="Theme" uid="uid://dlgqo0dvkb4y7" path="res://UI/Menus/MainMenuTheme.tres" id="2_d2my4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d2my4"]
+size = Vector2(128, 184)
+
+[node name="Door" type="Area2D" groups=["Door"]]
+script = ExtResource("1_41dy2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -88)
+shape = SubResource("RectangleShape2D_d2my4")
+
+[node name="EnterPrompt" type="Label" parent="."]
+offset_left = -64.0
+offset_top = -256.0
+offset_right = 63.999954
+offset_bottom = -220.99997
+pivot_offset = Vector2(86.01, 0)
+theme = ExtResource("2_d2my4")
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.35686275)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 2
+text = "Enter"
+horizontal_alignment = 1
+metadata/_edit_group_ = true
+
+[node name="Talk3" type="Label" parent="EnterPrompt"]
+modulate = Color(0, 0.61666656, 1, 1)
+layout_mode = 0
+offset_left = -48.0
+offset_right = 79.999954
+offset_bottom = 39.0
+pivot_offset = Vector2(86.01, 0)
+theme = ExtResource("2_d2my4")
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.35686275)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 2
+text = "~"
+horizontal_alignment = 1
+
+[node name="Talk2" type="Label" parent="EnterPrompt"]
+modulate = Color(0, 0.61666656, 1, 1)
+layout_mode = 0
+offset_left = 48.0
+offset_right = 175.99995
+offset_bottom = 39.0
+pivot_offset = Vector2(86.01, 0)
+theme = ExtResource("2_d2my4")
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.35686275)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 2
+text = "~"
+horizontal_alignment = 1
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

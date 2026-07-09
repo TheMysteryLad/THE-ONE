@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://c18i0w0ore6xw"]
+
+[ext_resource type="Script" uid="uid://d0a04mkullcbc" path="res://World/RoomRect/room_rect.gd" id="1_yaic1"]
+
+[node name="RoomRect" type="Node2D" groups=["RoomRect"]]
+script = ExtResource("1_yaic1")
+metadata/_edit_lock_ = true

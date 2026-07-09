@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://c43kyxlpvsahm"]
+
+[ext_resource type="Script" uid="uid://dkxkbc1r4hrks" path="res://World/Globals/SaveData/Manager/save_data_manager.gd" id="1_qumdi"]
+
+[node name="SaveDataManager" type="Node"]
+script = ExtResource("1_qumdi")

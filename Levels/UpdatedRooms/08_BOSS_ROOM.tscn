@@ -1,0 +1,204 @@
+[gd_scene load_steps=15 format=4 uid="uid://tdd0xnou6sq3"]
+
+[ext_resource type="Script" uid="uid://dv0wlqxxgscdl" path="res://Levels/UpdatedRooms/08_boss_room.gd" id="1_7tn8f"]
+[ext_resource type="PackedScene" uid="uid://4tcevt83wgvo" path="res://Entities/Player/player.tscn" id="1_nvgow"]
+[ext_resource type="Texture2D" uid="uid://dfqvfudriopli" path="res://World/DemoTests/AbilitiesTest/block_black_32x32.png" id="2_7tn8f"]
+[ext_resource type="Resource" uid="uid://dxcyvasb4abr1" path="res://Entities/NPC/SirHote/post_boss.dtl" id="2_by4um"]
+[ext_resource type="PackedScene" uid="uid://cntwsiykjdfm0" path="res://Entities/Boss/boss.tscn" id="4_0c31d"]
+[ext_resource type="AudioStream" uid="uid://bboyicqkhohdt" path="res://AUDIO/MUSIC/z- aq boss music_.mp3" id="5_cqdi6"]
+[ext_resource type="Texture2D" uid="uid://cn4n0div65lmf" path="res://UI/Menus/radial_gradient.tres" id="6_3u85r"]
+[ext_resource type="PackedScene" uid="uid://c18i0w0ore6xw" path="res://World/RoomRect/room_rect.tscn" id="6_hj2xl"]
+[ext_resource type="AudioStream" uid="uid://dsw5so0gl0dy7" path="res://AUDIO/SFX/z- AQflutterjump.wav" id="8_7tn8f"]
+[ext_resource type="Theme" uid="uid://dlgqo0dvkb4y7" path="res://UI/Menus/MainMenuTheme.tres" id="10_55fo0"]
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_yuk8a"]
+polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1osn7"]
+texture = ExtResource("2_7tn8f")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_yuk8a")
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[sub_resource type="TileSet" id="TileSet_htkey"]
+tile_size = Vector2i(32, 32)
+occlusion_layer_0/light_mask = 1
+physics_layer_0/collision_layer = 33
+physics_layer_0/collision_mask = 33
+sources/0 = SubResource("TileSetAtlasSource_1osn7")
+
+[sub_resource type="Curve" id="Curve_3u85r"]
+_limits = [-1.0, 1.0, 0.0, 1.0]
+_data = [Vector2(0, -1), 0.0, 0.0, 0, 0, Vector2(0.55222607, -0.65607893), 2.1321657, 2.1321657, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="AlchemyInc" type="Node2D"]
+process_mode = 3
+script = ExtResource("1_7tn8f")
+end_dialogue = ExtResource("2_by4um")
+
+[node name="Environment" type="Node2D" parent="."]
+
+[node name="BG" type="ColorRect" parent="Environment"]
+offset_left = -2392.0
+offset_top = -1632.0
+offset_right = 2824.0
+offset_bottom = 2704.0
+color = Color(0.18620001, 0.19588993, 0.38, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Shortcut" type="Label" parent="Environment"]
+offset_left = 1536.0
+offset_top = -1560.0
+offset_right = 1696.0
+offset_bottom = -1537.0
+text = "Wind Room Shortcut"
+
+[node name="Player" parent="." instance=ExtResource("1_nvgow")]
+z_index = 1
+position = Vector2(-72, -8)
+
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="."]
+rotation = 0.424115
+color = Color(0.5838759, 0.37871784, 1, 1)
+energy = 0.74
+shadow_enabled = true
+shadow_color = Color(0.12900004, 0.030000009, 0.3, 0.38039216)
+
+[node name="Tiles" type="TileMapLayer" parent="DirectionalLight2D"]
+rotation = -0.42411497
+tile_map_data = PackedByteArray("AADy/wAAAAAAAAAAAADy/wEAAAAAAAAAAADz/wAAAAAAAAAAAADz/wEAAAAAAAAAAAD0/wAAAAAAAAAAAAD0/wEAAAAAAAAAAAD1/wAAAAAAAAAAAAD1/wEAAAAAAAAAAAD2/wAAAAAAAAAAAAD2/wEAAAAAAAAAAAD3/wAAAAAAAAAAAAD3/wEAAAAAAAAAAAD4/wAAAAAAAAAAAAD4/wEAAAAAAAAAAAD5/wAAAAAAAAAAAAD5/wEAAAAAAAAAAAD6/wAAAAAAAAAAAAD6/wEAAAAAAAAAAAD7/wAAAAAAAAAAAAD7/wEAAAAAAAAAAAD8/wAAAAAAAAAAAAD8/wEAAAAAAAAAAAAGAAAAAAAAAAAAAAAGAAEAAAAAAAAAAAAHAAAAAAAAAAAAAAAHAAEAAAAAAAAAAAAIAAAAAAAAAAAAAAAIAAEAAAAAAAAAAAAJAAAAAAAAAAAAAAAJAAEAAAAAAAAAAAAKAAAAAAAAAAAAAAAKAAEAAAAAAAAAAAALAAAAAAAAAAAAAAALAAEAAAAAAAAAAAAMAAAAAAAAAAAAAAAMAAEAAAAAAAAAAAANAAAAAAAAAAAAAAANAAEAAAAAAAAAAAAOAAAAAAAAAAAAAAAOAAEAAAAAAAAAAAAPAAAAAAAAAAAAAAAPAAEAAAAAAAAAAAAQAAAAAAAAAAAAAAAQAAEAAAAAAAAAAAARAAAAAAAAAAAAAAARAAEAAAAAAAAAAAASAAAAAAAAAAAAAAASAAEAAAAAAAAAAAATAAAAAAAAAAAAAAATAAEAAAAAAAAAAAAUAAAAAAAAAAAAAAAUAAEAAAAAAAAAAAAVAAAAAAAAAAAAAAAVAAEAAAAAAAAAAAAWAAAAAAAAAAAAAAAWAAEAAAAAAAAAAAAXAAAAAAAAAAAAAAAXAAEAAAAAAAAAAAAYAAAAAAAAAAAAAAAYAAEAAAAAAAAAAAAZAAAAAAAAAAAAAAAZAAEAAAAAAAAAAAAaAAAAAAAAAAAAAAAaAAEAAAAAAAAAAAD9/wAAAAAAAAAAAAD9/wEAAAAAAAAAAAD+/wAAAAAAAAAAAAD+/wEAAAAAAAAAAAD//wAAAAAAAAAAAAD//wEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAABAAAAAAAAAAAAAAABAAEAAAAAAAAAAAACAAAAAAAAAAAAAAACAAEAAAAAAAAAAAADAAAAAAAAAAAAAAADAAEAAAAAAAAAAAAEAAAAAAAAAAAAAAAEAAEAAAAAAAAAAAAFAAAAAAAAAAAAAAAFAAEAAAAAAAAAAADx/+n/AAAAAAAAAADx/+r/AAAAAAAAAADx/+v/AAAAAAAAAADx/+z/AAAAAAAAAADx/+3/AAAAAAAAAADx/+7/AAAAAAAAAADx/+//AAAAAAAAAADx//D/AAAAAAAAAADx//H/AAAAAAAAAADx//L/AAAAAAAAAADx//P/AAAAAAAAAADx//T/AAAAAAAAAADx//X/AAAAAAAAAADx//b/AAAAAAAAAADx//f/AAAAAAAAAADx//j/AAAAAAAAAADx//n/AAAAAAAAAADx//r/AAAAAAAAAADx//v/AAAAAAAAAADx//z/AAAAAAAAAADx//3/AAAAAAAAAADx//7/AAAAAAAAAADx////AAAAAAAAAADy/+n/AAAAAAAAAADy/+r/AAAAAAAAAADy/+v/AAAAAAAAAADy/+z/AAAAAAAAAADy/+3/AAAAAAAAAADy/+7/AAAAAAAAAADy/+//AAAAAAAAAADy//D/AAAAAAAAAADy//H/AAAAAAAAAADy//L/AAAAAAAAAADy//P/AAAAAAAAAADy//T/AAAAAAAAAADy//X/AAAAAAAAAADy//b/AAAAAAAAAADy//f/AAAAAAAAAADy//j/AAAAAAAAAADy//n/AAAAAAAAAADy//r/AAAAAAAAAADy//v/AAAAAAAAAADy//z/AAAAAAAAAADy//3/AAAAAAAAAADy//7/AAAAAAAAAADy////AAAAAAAAAADz/+j/AAAAAAAAAADz/+n/AAAAAAAAAAD0/+j/AAAAAAAAAAD0/+n/AAAAAAAAAAD1/+j/AAAAAAAAAAD1/+n/AAAAAAAAAAD2/+j/AAAAAAAAAAD2/+n/AAAAAAAAAAD3/+j/AAAAAAAAAAD3/+n/AAAAAAAAAAD4/+j/AAAAAAAAAAD4/+n/AAAAAAAAAAD5/+j/AAAAAAAAAAD5/+n/AAAAAAAAAAD6/+j/AAAAAAAAAAD6/+n/AAAAAAAAAAD7/+j/AAAAAAAAAAD7/+n/AAAAAAAAAAD8/+j/AAAAAAAAAAD8/+n/AAAAAAAAAAD9/+j/AAAAAAAAAAD9/+n/AAAAAAAAAAD+/+j/AAAAAAAAAAD+/+n/AAAAAAAAAAD//+j/AAAAAAAAAAD//+n/AAAAAAAAAAAAAOj/AAAAAAAAAAAAAOn/AAAAAAAAAAABAOj/AAAAAAAAAAABAOn/AAAAAAAAAAACAOj/AAAAAAAAAAACAOn/AAAAAAAAAAADAOj/AAAAAAAAAAADAOn/AAAAAAAAAAAEAOj/AAAAAAAAAAAEAOn/AAAAAAAAAAAFAOj/AAAAAAAAAAAFAOn/AAAAAAAAAAAGAOj/AAAAAAAAAAAGAOn/AAAAAAAAAAAHAOj/AAAAAAAAAAAHAOn/AAAAAAAAAAAIAOj/AAAAAAAAAAAIAOn/AAAAAAAAAAAJAOj/AAAAAAAAAAAJAOn/AAAAAAAAAAAKAOj/AAAAAAAAAAAKAOn/AAAAAAAAAAALAOj/AAAAAAAAAAALAOn/AAAAAAAAAAAMAOj/AAAAAAAAAAAMAOn/AAAAAAAAAAANAOj/AAAAAAAAAAANAOn/AAAAAAAAAAAOAOj/AAAAAAAAAAAOAOn/AAAAAAAAAAAPAOj/AAAAAAAAAAAPAOn/AAAAAAAAAAAQAOj/AAAAAAAAAAAQAOn/AAAAAAAAAAARAOj/AAAAAAAAAAARAOn/AAAAAAAAAAASAOj/AAAAAAAAAAASAOn/AAAAAAAAAAATAOj/AAAAAAAAAAATAOn/AAAAAAAAAAAUAOj/AAAAAAAAAAAUAOn/AAAAAAAAAAAVAOj/AAAAAAAAAAAVAOn/AAAAAAAAAAAWAOj/AAAAAAAAAAAWAOn/AAAAAAAAAAAXAOj/AAAAAAAAAAAXAOn/AAAAAAAAAAAYAOj/AAAAAAAAAAAYAOn/AAAAAAAAAAAZAOj/AAAAAAAAAAAZAOn/AAAAAAAAAAAaAOj/AAAAAAAAAAAaAOn/AAAAAAAAAAAZAOr/AAAAAAAAAAAZAOv/AAAAAAAAAAAZAOz/AAAAAAAAAAAZAO3/AAAAAAAAAAAZAO7/AAAAAAAAAAAZAO//AAAAAAAAAAAZAPD/AAAAAAAAAAAZAPH/AAAAAAAAAAAZAPL/AAAAAAAAAAAZAPP/AAAAAAAAAAAZAPT/AAAAAAAAAAAZAPX/AAAAAAAAAAAZAPb/AAAAAAAAAAAZAPf/AAAAAAAAAAAZAPj/AAAAAAAAAAAZAPn/AAAAAAAAAAAZAPr/AAAAAAAAAAAZAPv/AAAAAAAAAAAZAPz/AAAAAAAAAAAZAP3/AAAAAAAAAAAZAP7/AAAAAAAAAAAZAP//AAAAAAAAAAAaAOr/AAAAAAAAAAAaAOv/AAAAAAAAAAAaAOz/AAAAAAAAAAAaAO3/AAAAAAAAAAAaAO7/AAAAAAAAAAAaAO//AAAAAAAAAAAaAPD/AAAAAAAAAAAaAPH/AAAAAAAAAAAaAPL/AAAAAAAAAAAaAPP/AAAAAAAAAAAaAPT/AAAAAAAAAAAaAPX/AAAAAAAAAAAaAPb/AAAAAAAAAAAaAPf/AAAAAAAAAAAaAPj/AAAAAAAAAAAaAPn/AAAAAAAAAAAaAPr/AAAAAAAAAAAaAPv/AAAAAAAAAAAaAPz/AAAAAAAAAAAaAP3/AAAAAAAAAAAaAP7/AAAAAAAAAAAaAP//AAAAAAAAAADx/+j/AAAAAAAAAADy/+j/AAAAAAAAAADx/wAAAAAAAAAAAADx/wEAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_htkey")
+
+[node name="Moveable Tiles" type="TileMapLayer" parent="DirectionalLight2D"]
+modulate = Color(1, 0, 0, 1)
+rotation = -0.42411497
+tile_map_data = PackedByteArray("AAAHAPz/AAAAAAAAAAAIAPz/AAAAAAAAAAABAOz/AAAAAAAAAAACAOz/AAAAAAAAAAACAO3/AAAAAAAAAAADAO3/AAAAAAAAAAAEAO3/AAAAAAAAAAAFAO3/AAAAAAAAAAAGAO3/AAAAAAAAAAAHAO3/AAAAAAAAAAAIAO3/AAAAAAAAAAAJAO3/AAAAAAAAAAAKAO3/AAAAAAAAAAALAO3/AAAAAAAAAAALAOz/AAAAAAAAAAAMAOz/AAAAAAAAAAAGAO7/AAAAAAAAAAAHAO7/AAAAAAAAAAA=")
+tile_set = SubResource("TileSet_htkey")
+collision_enabled = false
+
+[node name="Temporary Visual Tiles" type="TileMapLayer" parent="DirectionalLight2D"]
+modulate = Color(0.05000007, 1, 0, 1)
+rotation = -0.42411497
+tile_map_data = PackedByteArray("AAD///z/AAAAAAAAAAD///3/AAAAAAAAAAD///7/AAAAAAAAAAD/////AAAAAAAAAAAJAP3/AAAAAAAAAAAJAP7/AAAAAAAAAAAJAP//AAAAAAAAAAD6////AAAAAAAAAAD7//7/AAAAAAAAAAD8//7/AAAAAAAAAAD9//3/AAAAAAAAAAD+//z/AAAAAAAAAAAAAPv/AAAAAAAAAAABAPr/AAAAAAAAAAACAPr/AAAAAAAAAAADAPn/AAAAAAAAAAAEAPj/AAAAAAAAAAAFAPj/AAAAAAAAAAAGAPf/AAAAAAAAAAAHAPb/AAAAAAAAAAAIAPb/AAAAAAAAAAAJAPX/AAAAAAAAAAAKAPT/AAAAAAAAAAALAPT/AAAAAAAAAAAMAPP/AAAAAAAAAAANAPL/AAAAAAAAAAAOAPL/AAAAAAAAAAAPAPH/AAAAAAAAAAAQAPD/AAAAAAAAAAARAPD/AAAAAAAAAAASAO//AAAAAAAAAAATAO7/AAAAAAAAAAAUAO7/AAAAAAAAAAAVAO3/AAAAAAAAAAAWAOz/AAAAAAAAAAAXAOz/AAAAAAAAAAAYAOv/AAAAAAAAAAAAAP3/AAAAAAAAAAABAP3/AAAAAAAAAAACAP3/AAAAAAAAAAADAP3/AAAAAAAAAAAEAP3/AAAAAAAAAAAFAP3/AAAAAAAAAAAGAP3/AAAAAAAAAAAHAP3/AAAAAAAAAAAIAP3/AAAAAAAAAADx//r/AAAAAAAAAADx//v/AAAAAAAAAADx//z/AAAAAAAAAADx//3/AAAAAAAAAADx//7/AAAAAAAAAADx////AAAAAAAAAADy//r/AAAAAAAAAADy//v/AAAAAAAAAADy//z/AAAAAAAAAADy//3/AAAAAAAAAADy//7/AAAAAAAAAADy////AAAAAAAAAAA=")
+tile_set = SubResource("TileSet_htkey")
+collision_enabled = false
+
+[node name="RoomRect" parent="." instance=ExtResource("6_hj2xl")]
+dont_play_main_music = true
+
+[node name="ColorRect" type="ColorRect" parent="RoomRect"]
+offset_left = -480.0
+offset_top = -768.0
+offset_right = 864.0
+offset_bottom = 128.0
+color = Color(1, 1, 1, 0)
+metadata/_edit_lock_ = true
+
+[node name="Boss" parent="." instance=ExtResource("4_0c31d")]
+position = Vector2(352, -104)
+
+[node name="BossMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_cqdi6")
+autoplay = true
+bus = &"Music"
+
+[node name="EndMusic" type="AudioStreamPlayer" parent="."]
+pitch_scale = 1.7
+autoplay = true
+bus = &"Music"
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0, 0, 0, 1)
+
+[node name="PointLight2D3" type="PointLight2D" parent="."]
+position = Vector2(120, -432.00003)
+scale = Vector2(1.462607, 1.2249423)
+color = Color(0.65, 0.65, 0.65, 1)
+energy = 1.48
+texture = ExtResource("6_3u85r")
+texture_scale = 24.28
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+modulate = Color(1, 0, 0, 0.47058824)
+position = Vector2(256, 160)
+scale = Vector2(1.9470428, 2.2243052)
+amount = 16
+texture = ExtResource("6_3u85r")
+lifetime = 1.72
+preprocess = 1.76
+speed_scale = 0.5
+emission_shape = 3
+emission_rect_extents = Vector2(531.16, 1)
+direction = Vector2(0, -1)
+spread = 67.13
+gravity = Vector2(0, -500)
+initial_velocity_max = 336.07
+scale_amount_min = 0.3
+scale_amount_max = 1.5
+color = Color(0.44, 1, 0.44, 1)
+hue_variation_min = -1.0
+hue_variation_curve = SubResource("Curve_3u85r")
+
+[node name="END FIGHT" type="Timer" parent="."]
+wait_time = 20.0
+one_shot = true
+autostart = true
+
+[node name="ChandelierCrash" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_7tn8f")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = 17417
+
+[node name="delc" type="Label" parent="CanvasLayer"]
+offset_top = 160.0
+offset_right = 1152.0
+offset_bottom = 376.0
+theme = ExtResource("10_55fo0")
+theme_override_colors/font_color = Color(1, 0.32999998, 0.32999998, 1)
+theme_override_font_sizes/font_size = 88
+text = "DELIVERY COMPLETE!"
+horizontal_alignment = 1
+
+[node name="sub_text" type="Label" parent="CanvasLayer"]
+offset_top = 336.0
+offset_right = 1152.0
+offset_bottom = 643.0
+theme = ExtResource("10_55fo0")
+theme_override_font_sizes/font_size = 48
+text = "A courier's job is never done.
+But for now... it's time to unwind!"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="sub_text_2" type="Label" parent="CanvasLayer"]
+offset_left = -8.0
+offset_top = 488.0
+offset_right = 1144.0
+offset_bottom = 536.0
+theme = ExtResource("10_55fo0")
+theme_override_font_sizes/font_size = 23
+text = "Who knows what tomorrow could have in store...?"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="tfp" type="Label" parent="CanvasLayer"]
+offset_left = -32.0
+offset_top = 552.0
+offset_right = 1120.0
+offset_bottom = 859.0
+theme = ExtResource("10_55fo0")
+theme_override_font_sizes/font_size = 43
+text = "Thanks for playing! :)
+"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="WHITEOUT" type="ColorRect" parent="CanvasLayer"]
+modulate = Color(1, 1, 1, 0)
+offset_right = 1240.0
+offset_bottom = 736.0
+
+[connection signal="timeout" from="END FIGHT" to="." method="_on_end_fight_timeout"]

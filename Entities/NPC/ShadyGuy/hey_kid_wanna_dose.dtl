@@ -1,0 +1,11 @@
+if {Flags.shady_ticker} == 0:
+	shady_guy: Hey, kid. You want to buy a dose or two?
+	courier: Hello, good sir! What's your name?
+	shady_guy: Eh he he... right. What do you say we skip the names? I'll tell you what, I'll give you a bottle of Reechyt for just 6 skaels.
+	do Flags.set("shady_ticker", 1)
+	shady_guy: What do you say? You want to fly?
+	courier: I don't know, sir. This seems awfully shady. Are you an official Alchemy Inc. distributor?
+	shady_guy: Fine. I'll give you an extra discount for no questions asked. Alright?
+	shady_guy: Three skaels for one dose of Reechyt. You'll be able to grapple things far away. What do you say?
+	courier: Well, that does sound useful. Where did you get it?
+	shady_guy: You know what? Just take it.

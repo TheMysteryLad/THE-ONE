@@ -1,0 +1,3 @@
+courier: That's one fast butler... I don't see him anywhere.
+do Flags.set("entered_hote_ap_first_time", true)
+courier: Guess I should get comfortable...

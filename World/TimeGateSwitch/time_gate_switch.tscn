@@ -1,0 +1,76 @@
+[gd_scene load_steps=10 format=3 uid="uid://bgehx5xa3y1sg"]
+
+[ext_resource type="Script" uid="uid://c55ubqwpcy4mu" path="res://World/TimeGateSwitch/time_gate_switch.gd" id="1_lyegr"]
+[ext_resource type="Texture2D" uid="uid://deamomhs0rsms" path="res://World/TimeGateSwitch/holofl1.png" id="2_40sub"]
+[ext_resource type="Texture2D" uid="uid://ci40186wg21a2" path="res://Entities/Player/Sprites/Particles/dust.png" id="2_rtg48"]
+[ext_resource type="Texture2D" uid="uid://d2traqsfvq8i5" path="res://World/TimeGateSwitch/holofl2.png" id="3_133xa"]
+[ext_resource type="AudioStream" uid="uid://dsw5so0gl0dy7" path="res://AUDIO/SFX/z- AQflutterjump.wav" id="5_133xa"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rqgeo"]
+size = Vector2(96, 78)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_40sub"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_40sub")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_133xa")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Curve" id="Curve_yaoba"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.04579208, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_rjp6u"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="TimeGateSwitch" type="Area2D"]
+script = ExtResource("1_lyegr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -57)
+shape = SubResource("RectangleShape2D_rqgeo")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+self_modulate = Color(1, 1, 1, 0.64705884)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_40sub")
+autoplay = "default"
+frame_progress = 0.24697822
+offset = Vector2(34.925, -148.955)
+metadata/_edit_lock_ = true
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+
+[node name="Poufe" type="CPUParticles2D" parent="."]
+position = Vector2(0, -48)
+emitting = false
+texture = ExtResource("2_rtg48")
+lifetime = 0.79
+one_shot = true
+explosiveness = 0.59
+emission_shape = 1
+emission_sphere_radius = 37.07
+spread = 24.55
+gravity = Vector2(0, -2000)
+initial_velocity_min = 118.09
+initial_velocity_max = 181.82
+angular_velocity_min = -373.09
+angular_velocity_max = 124.36
+angle_min = -734.0
+angle_max = 720.0
+scale_amount_curve = SubResource("Curve_yaoba")
+color_ramp = SubResource("Gradient_rjp6u")
+
+[node name="Hit" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_133xa")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

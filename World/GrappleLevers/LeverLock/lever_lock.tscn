@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://b0jehiiq4enoa"]
+
+[ext_resource type="Script" uid="uid://c24ki452w6u7i" path="res://World/GrappleLevers/LeverLock/lever_lock.gd" id="1_cpt2n"]
+
+[node name="LeverLock" type="Node2D"]
+script = ExtResource("1_cpt2n")
+offset_to_tween_to = Vector2(0, -200)

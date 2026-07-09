@@ -1,0 +1,430 @@
+[gd_scene load_steps=18 format=3 uid="uid://c75o3c6r11ygx"]
+
+[ext_resource type="PackedScene" uid="uid://bfjiumhq3b1fl" path="res://Levels/UpdatedRooms/01_main_street.tscn" id="1_nssrs"]
+[ext_resource type="PackedScene" uid="uid://kfmr6csy5jg0" path="res://Levels/UpdatedRooms/05_dash_room.tscn" id="3_2gubp"]
+[ext_resource type="PackedScene" uid="uid://dx7bnwegf5cd8" path="res://Levels/Rooms/wind_room.tscn" id="4_nq6pq"]
+[ext_resource type="PackedScene" uid="uid://sru1w6pos563" path="res://World/Door/passage.tscn" id="5_8dp41"]
+[ext_resource type="PackedScene" uid="uid://4tcevt83wgvo" path="res://Entities/Player/player.tscn" id="6_558jy"]
+[ext_resource type="PackedScene" uid="uid://ddimui2irhqub" path="res://Levels/UpdatedRooms/03_fire_escape_room_.tscn" id="6_if0md"]
+[ext_resource type="Texture2D" uid="uid://cn4n0div65lmf" path="res://UI/Menus/radial_gradient.tres" id="7_if0md"]
+[ext_resource type="PackedScene" uid="uid://chn65djrrwj2f" path="res://Levels/UpdatedRooms/06_east_side_apartments_.tscn" id="8_x6yma"]
+[ext_resource type="PackedScene" uid="uid://cqmy0kiumyfgr" path="res://Levels/UpdatedRooms/02_lower_east_side_.tscn" id="9_50bue"]
+[ext_resource type="Texture2D" uid="uid://cxquun3qxtosr" path="res://World/Parallax/parallax.png" id="10_ajkd4"]
+[ext_resource type="Shader" uid="uid://bde6a7omqisbj" path="res://UI/Shaders/blur.gdshader" id="11_jlufg"]
+[ext_resource type="PackedScene" uid="uid://clsfy73mfd3i3" path="res://UI/MapSystem/MapSystem.tscn" id="12_6drb1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_50bue"]
+size = Vector2(32, 256.0015)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8dp41"]
+size = Vector2(4864, 208.0003)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_558jy"]
+size = Vector2(74.00003, 238.5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6drb1"]
+shader = ExtResource("11_jlufg")
+shader_parameter/blur_amount = 2.754000130815
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jlufg"]
+shader = ExtResource("11_jlufg")
+shader_parameter/blur_amount = 1.6930000804175
+
+[node name="MapRoot" type="Node2D"]
+metadata/_edit_vertical_guides_ = [-1056.0]
+
+[node name="Rooms" type="Node2D" parent="."]
+
+[node name="MainStreet" parent="Rooms" instance=ExtResource("1_nssrs")]
+position = Vector2(2304, 576)
+metadata/_edit_lock_ = true
+
+[node name="02-LowES" parent="Rooms" instance=ExtResource("9_50bue")]
+position = Vector2(6816, 384)
+metadata/_edit_lock_ = true
+
+[node name="DashRoom" parent="Rooms" instance=ExtResource("3_2gubp")]
+position = Vector2(6304, -384)
+metadata/_edit_lock_ = true
+
+[node name="WindRoom" parent="Rooms" instance=ExtResource("4_nq6pq")]
+position = Vector2(0, -96)
+metadata/_edit_lock_ = true
+
+[node name="03-FireEscapeRoom" parent="Rooms" instance=ExtResource("6_if0md")]
+position = Vector2(320, -320)
+metadata/_edit_lock_ = true
+
+[node name="06-ESA" parent="Rooms" instance=ExtResource("8_x6yma")]
+position = Vector2(8896, -1952)
+metadata/_edit_lock_ = true
+
+[node name="Doors" type="Node2D" parent="."]
+
+[node name="MainStreetGrappleRoom" parent="Doors" instance=ExtResource("5_8dp41")]
+position = Vector2(544, -1136)
+rotation = 1.5707964
+passage_type = 1
+
+[node name="DoorMarker" parent="Doors/MainStreetGrappleRoom" index="0"]
+offset_left = 16.0
+offset_top = 216.0
+offset_right = 144.0
+offset_bottom = 441.2895
+
+[node name="CollisionShape2D" parent="Doors/MainStreetGrappleRoom" index="1"]
+position = Vector2(24, 335.25)
+
+[node name="LeftOrTop" parent="Doors/MainStreetGrappleRoom" index="2"]
+position = Vector2(-112.00001, 160)
+
+[node name="RightOrBottom" parent="Doors/MainStreetGrappleRoom" index="3"]
+position = Vector2(272, 144)
+
+[node name="GrappleRoomWindRoom" parent="Doors" instance=ExtResource("5_8dp41")]
+position = Vector2(776, -1472)
+rotation = 3.1415927
+
+[node name="DoorMarker" parent="Doors/GrappleRoomWindRoom" index="0"]
+offset_left = 40.00001
+offset_top = 307.49487
+offset_right = 168.00002
+offset_bottom = 576.0
+
+[node name="CollisionShape2D" parent="Doors/GrappleRoomWindRoom" index="1"]
+position = Vector2(64.00006, 440)
+shape = SubResource("RectangleShape2D_50bue")
+
+[node name="LeftOrTop" parent="Doors/GrappleRoomWindRoom" index="2"]
+position = Vector2(144.00005, 319.99997)
+
+[node name="RightOrBottom" parent="Doors/GrappleRoomWindRoom" index="3"]
+position = Vector2(-71.99996, 320.00003)
+
+[node name="SewerShortcut" parent="Doors" instance=ExtResource("5_8dp41")]
+position = Vector2(328, 1248)
+rotation = 3.1415927
+
+[node name="DoorMarker" parent="Doors/SewerShortcut" index="0"]
+offset_left = -4729.9854
+offset_top = 307.49487
+offset_right = 168.0
+offset_bottom = 512.98315
+
+[node name="CollisionShape2D" parent="Doors/SewerShortcut" index="1"]
+position = Vector2(-2288, 415.9995)
+shape = SubResource("RectangleShape2D_8dp41")
+
+[node name="LeftOrTop" parent="Doors/SewerShortcut" index="2"]
+position = Vector2(320.00003, 351.99997)
+
+[node name="RightOrBottom" parent="Doors/SewerShortcut" index="3"]
+position = Vector2(-4856, 288.00046)
+
+[node name="WindRoomDashRoom" parent="Doors" instance=ExtResource("5_8dp41")]
+position = Vector2(4936, -1312)
+rotation = 3.1415927
+
+[node name="DoorMarker" parent="Doors/WindRoomDashRoom" index="0"]
+offset_left = -98.000015
+offset_top = -4.320175
+offset_right = 29.999985
+offset_bottom = 192.00002
+metadata/_edit_use_anchors_ = true
+
+[node name="CollisionShape2D" parent="Doors/WindRoomDashRoom" index="1"]
+position = Vector2(5.9999843, 78.842545)
+shape = SubResource("RectangleShape2D_558jy")
+
+[node name="LeftOrTop" parent="Doors/WindRoomDashRoom" index="2"]
+position = Vector2(134.00002, -2.657257)
+
+[node name="RightOrBottom" parent="Doors/WindRoomDashRoom" index="3"]
+position = Vector2(-153.99998, -10.657181)
+
+[node name="MainToE" parent="Doors" instance=ExtResource("5_8dp41")]
+position = Vector2(4968, -544)
+rotation = 3.1415927
+metadata/_edit_group_ = true
+
+[node name="DoorMarker" parent="Doors/MainToE" index="0"]
+offset_left = -98.000015
+offset_top = -4.320175
+offset_right = 29.999985
+offset_bottom = 192.00002
+metadata/_edit_use_anchors_ = true
+
+[node name="CollisionShape2D" parent="Doors/MainToE" index="1"]
+position = Vector2(5.9999843, 78.842545)
+shape = SubResource("RectangleShape2D_558jy")
+
+[node name="LeftOrTop" parent="Doors/MainToE" index="2"]
+position = Vector2(134.00002, -2.657257)
+
+[node name="RightOrBottom" parent="Doors/MainToE" index="3"]
+position = Vector2(-153.99998, -10.657181)
+
+[node name="DashRoomLowE" parent="Doors" instance=ExtResource("5_8dp41")]
+position = Vector2(6808, -1112)
+rotation = 1.5707964
+passage_type = 1
+metadata/_edit_group_ = true
+
+[node name="DoorMarker" parent="Doors/DashRoomLowE" index="0"]
+offset_left = -200.0
+offset_top = 144.00002
+offset_right = -72.0
+offset_bottom = 396.5327
+
+[node name="CollisionShape2D" parent="Doors/DashRoomLowE" index="1"]
+position = Vector2(-128, 264)
+shape = SubResource("RectangleShape2D_558jy")
+
+[node name="LeftOrTop" parent="Doors/DashRoomLowE" index="2"]
+position = Vector2(-199.99994, 495.99994)
+
+[node name="RightOrBottom" parent="Doors/DashRoomLowE" index="3"]
+position = Vector2(88, 248.00002)
+
+[node name="LowEUpperE" parent="Doors" instance=ExtResource("5_8dp41")]
+position = Vector2(8696, -2680)
+rotation = 1.5707964
+passage_type = 1
+
+[node name="DoorMarker" parent="Doors/LowEUpperE" index="0"]
+offset_left = -200.0
+offset_top = 144.00002
+offset_right = -72.0
+offset_bottom = 396.5327
+
+[node name="CollisionShape2D" parent="Doors/LowEUpperE" index="1"]
+position = Vector2(-136, 264)
+shape = SubResource("RectangleShape2D_558jy")
+
+[node name="LeftOrTop" parent="Doors/LowEUpperE" index="2"]
+position = Vector2(-199.99994, 487.99994)
+
+[node name="RightOrBottom" parent="Doors/LowEUpperE" index="3"]
+position = Vector2(55.999996, 168.00003)
+
+[node name="Player" parent="." instance=ExtResource("6_558jy")]
+position = Vector2(64, -1288)
+
+[node name="Lights" type="Node2D" parent="."]
+metadata/_edit_lock_ = true
+
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="Lights"]
+position = Vector2(1624, -4096)
+rotation = 0.51487213
+enabled = false
+color = Color(1, 0.9525, 0.43, 1)
+energy = 0.73
+shadow_enabled = true
+shadow_color = Color(0.25, 0.5000001, 1, 0.14117648)
+shadow_item_cull_mask = 3
+
+[node name="PointLight2D3" type="PointLight2D" parent="Lights/DirectionalLight2D"]
+visible = false
+position = Vector2(5972.0054, 1342.3308)
+rotation = -0.51487213
+scale = Vector2(6.095488, 2.4058206)
+color = Color(0.5833334, 1, 0, 1)
+energy = 1.48
+texture = ExtResource("7_if0md")
+texture_scale = 24.28
+
+[node name="PointLight2D4" type="PointLight2D" parent="Lights/DirectionalLight2D"]
+position = Vector2(6119.79, -3333.7278)
+rotation = -0.2617994
+scale = Vector2(2.0048065, 2.5221865)
+energy = 1.48
+texture = ExtResource("7_if0md")
+texture_scale = 24.28
+
+[node name="PointLight2D5" type="PointLight2D" parent="Lights/DirectionalLight2D"]
+position = Vector2(3981.0554, -4157.5854)
+rotation = 0.5235988
+scale = Vector2(2.376123, 3.8961067)
+color = Color(0.4499998, 0, 1, 1)
+energy = 1.48
+texture = ExtResource("7_if0md")
+texture_scale = 24.28
+
+[node name="PointLight2D6" type="PointLight2D" parent="Lights/DirectionalLight2D"]
+position = Vector2(6845.252, -7071.5493)
+rotation = 0.5235988
+scale = Vector2(2.376123, 3.8961067)
+energy = 1.48
+texture = ExtResource("7_if0md")
+texture_scale = 24.28
+
+[node name="PointLight2D" type="PointLight2D" parent="Lights"]
+position = Vector2(1840, 4.7683716e-07)
+scale = Vector2(2.4689043, 1.5510708)
+color = Color(0.5833334, 1, 0, 1)
+energy = 1.48
+texture = ExtResource("7_if0md")
+texture_scale = 24.28
+metadata/_edit_lock_ = true
+
+[node name="PointLight2D" type="PointLight2D" parent="Lights/PointLight2D"]
+position = Vector2(2073.7944, -149.5741)
+scale = Vector2(2.4689043, 1.0943162)
+color = Color(0.5833334, 1, 0, 1)
+energy = 0.86
+texture = ExtResource("7_if0md")
+texture_scale = 24.28
+
+[node name="PointLight2D2" type="PointLight2D" parent="Lights/PointLight2D"]
+position = Vector2(418.00934, -1480.9899)
+scale = Vector2(2.594032, 1.0986458)
+color = Color(0.38, 1, 0.9896667, 1)
+energy = 0.79
+texture = ExtResource("7_if0md")
+texture_scale = 24.28
+
+[node name="PointLight2D3" type="PointLight2D" parent="Lights/PointLight2D"]
+position = Vector2(-981.81195, -949.022)
+rotation = -0.7853982
+scale = Vector2(1.1760718, 1.210745)
+skew = 0.5846853
+color = Color(0.99389976, 0.9265398, 0.88928187, 1)
+energy = 0.62
+texture = ExtResource("7_if0md")
+texture_scale = 24.28
+
+[node name="PointLight2D2" type="PointLight2D" parent="Lights"]
+position = Vector2(120.00006, -832)
+rotation = -1.8325958
+scale = Vector2(2.4689043, 1.3703054)
+color = Color(1, 0.48333335, 0, 1)
+energy = 1.48
+texture = ExtResource("7_if0md")
+texture_scale = 24.28
+metadata/_edit_lock_ = true
+metadata/_edit_group_ = true
+
+[node name="PointLight2D4" type="PointLight2D" parent="Lights"]
+position = Vector2(6685.677, -3323.2866)
+rotation = -1.8325958
+scale = Vector2(3.3162405, 2.3617554)
+color = Color(0.31902713, 0.9999997, 0.26842216, 1)
+energy = 1.59
+texture = ExtResource("7_if0md")
+texture_scale = 24.28
+metadata/_edit_lock_ = true
+metadata/_edit_group_ = true
+
+[node name="PointLight2D4" type="PointLight2D" parent="Lights/PointLight2D4"]
+position = Vector2(366.38715, -430.89883)
+rotation = -1.8325958
+scale = Vector2(0.8532777, 0.94020814)
+color = Color(1, 0, 0, 1)
+energy = 0.64
+texture = ExtResource("7_if0md")
+texture_scale = 24.28
+
+[node name="PointLight2D3" type="PointLight2D" parent="Lights"]
+position = Vector2(-6048, -1304)
+rotation = 3.1415927
+scale = Vector2(1.8537037, 1.584552)
+color = Color(1, 0.48333335, 0, 1)
+energy = 0.37
+blend_mode = 1
+texture = ExtResource("7_if0md")
+texture_scale = 24.28
+metadata/_edit_lock_ = true
+metadata/_edit_group_ = true
+
+[node name="PointLight2D3" type="PointLight2D" parent="Lights/PointLight2D3"]
+position = Vector2(-4567.785, 12.026206)
+rotation = 1.5707964
+scale = Vector2(0.57586884, 6.968945)
+color = Color(0.47947526, 0.73979104, 0, 1)
+energy = 1.13
+blend_mode = 1
+texture = ExtResource("7_if0md")
+texture_scale = 24.28
+metadata/_edit_lock_ = true
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.92619115, 0.4496956, 1, 1)
+
+[node name="Parallax2D" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.3, 0.3)
+repeat_size = Vector2(1628.23, 0)
+repeat_times = 25
+metadata/_edit_lock_ = true
+metadata/_edit_group_ = true
+
+[node name="Parallax" type="Sprite2D" parent="Parallax2D"]
+z_index = -7
+position = Vector2(1600, 182.775)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("10_ajkd4")
+
+[node name="Parallax2D2" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.1, 0.1)
+repeat_size = Vector2(1072.655, 0)
+repeat_times = 25
+metadata/_edit_lock_ = true
+metadata/_edit_group_ = true
+
+[node name="Parallax" type="Sprite2D" parent="Parallax2D2"]
+z_index = -9
+position = Vector2(0, 69.67)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("10_ajkd4")
+
+[node name="Parallax2D3" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.03, 0.03)
+repeat_size = Vector2(500.375, 0)
+repeat_times = 25
+metadata/_edit_lock_ = true
+metadata/_edit_group_ = true
+
+[node name="Parallax" type="Sprite2D" parent="Parallax2D3"]
+z_index = -11
+position = Vector2(0, 52.31)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("10_ajkd4")
+
+[node name="Blur1" type="ColorRect" parent="."]
+z_index = -7
+material = SubResource("ShaderMaterial_6drb1")
+offset_left = -3936.0
+offset_top = -10720.0
+offset_right = 15352.0
+offset_bottom = 5456.0
+color = Color(0, 0.2540016, 0.24871716, 1)
+metadata/_edit_lock_ = true
+
+[node name="Blur2" type="ColorRect" parent="."]
+visible = false
+z_index = -9
+material = SubResource("ShaderMaterial_jlufg")
+offset_left = -3176.0
+offset_top = -10328.0
+offset_right = 16112.0
+offset_bottom = 5848.0
+color = Color(0, 0.2540016, 0.24871716, 1)
+metadata/_edit_lock_ = true
+
+[node name="BG" type="ColorRect" parent="."]
+z_index = -14
+offset_left = -3416.0
+offset_top = -12176.0
+offset_right = 15872.0
+offset_bottom = 4000.0
+color = Color(0, 0.2540016, 0.24871716, 1)
+metadata/_edit_lock_ = true
+
+[node name="MapSystem" parent="." instance=ExtResource("12_6drb1")]
+
+[editable path="Doors/MainStreetGrappleRoom"]
+[editable path="Doors/GrappleRoomWindRoom"]
+[editable path="Doors/SewerShortcut"]
+[editable path="Doors/WindRoomDashRoom"]
+[editable path="Doors/MainToE"]
+[editable path="Doors/DashRoomLowE"]
+[editable path="Doors/LowEUpperE"]

@@ -1,0 +1,52 @@
+[gd_scene load_steps=6 format=3 uid="uid://c707l8x0wh482"]
+
+[ext_resource type="Script" uid="uid://7tqfm4fcia7c" path="res://World/Hazard/hazard.gd" id="1_vm3g6"]
+[ext_resource type="Texture2D" uid="uid://ci40186wg21a2" path="res://Entities/Player/Sprites/Particles/dust.png" id="3_wjddn"]
+
+[sub_resource type="Curve" id="Curve_2t0e7"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.06879845, 0.80169094), -0.5538509, -0.5538509, 0, 0, Vector2(0.36531007, 0.3525524), -2.3642788, -2.3642788, 0, 0, Vector2(0.99999, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="Gradient" id="Gradient_cayn1"]
+offsets = PackedFloat32Array(0, 0.6512605)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_wjddn"]
+gradient = SubResource("Gradient_cayn1")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="Hazard" type="Area2D"]
+script = ExtResource("1_vm3g6")
+
+[node name="Dust" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 21
+texture = ExtResource("3_wjddn")
+lifetime = 0.73
+one_shot = true
+explosiveness = 0.96
+emission_shape = 1
+emission_sphere_radius = 42.73
+spread = 180.0
+initial_velocity_min = 14.49
+initial_velocity_max = 329.71
+scale_amount_min = 0.4
+scale_amount_curve = SubResource("Curve_2t0e7")
+
+[node name="Flash" type="CPUParticles2D" parent="."]
+position = Vector2(0, -72)
+emitting = false
+amount = 1
+texture = SubResource("GradientTexture2D_wjddn")
+lifetime = 0.9
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(0, 0)
+spread = 180.0
+gravity = Vector2(0, 0)
+scale_amount_min = 5.0
+scale_amount_max = 10.0
+scale_amount_curve = SubResource("Curve_2t0e7")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,44 @@
+[gd_scene load_steps=9 format=3 uid="uid://yu0riirfeg8b"]
+
+[ext_resource type="Texture2D" uid="uid://bau1pxf38ls27" path="res://Entities/Player/Sprites/Particles/pouf/000.png" id="1_m4yw1"]
+[ext_resource type="Texture2D" uid="uid://bvrc22xgtmhqs" path="res://Entities/Player/Sprites/Particles/pouf/001.png" id="2_6yp87"]
+[ext_resource type="Texture2D" uid="uid://dt7hn67lakdta" path="res://Entities/Player/Sprites/Particles/pouf/002.png" id="3_8ucq8"]
+[ext_resource type="Texture2D" uid="uid://or7vaov1slyc" path="res://Entities/Player/Sprites/Particles/pouf/003.png" id="4_lujlo"]
+[ext_resource type="Texture2D" uid="uid://dd8m47okbdxkx" path="res://Entities/Player/Sprites/Particles/pouf/004.png" id="5_p0qhi"]
+[ext_resource type="Texture2D" uid="uid://c8i05lh6ssml2" path="res://Entities/Player/Sprites/Particles/pouf/005.png" id="6_gsk6d"]
+[ext_resource type="Script" uid="uid://bct31vnismrj3" path="res://Entities/Player/Sprites/Particles/pouf/poof.gd" id="7_6yp87"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fe32i"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_m4yw1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_6yp87")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_8ucq8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_lujlo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_p0qhi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_gsk6d")
+}],
+"loop": false,
+"name": &"Poof",
+"speed": 20.0
+}]
+
+[node name="Poof" type="AnimatedSprite2D"]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_fe32i")
+animation = &"Poof"
+frame = 5
+frame_progress = 1.0
+offset = Vector2(0, -129.66)
+script = ExtResource("7_6yp87")

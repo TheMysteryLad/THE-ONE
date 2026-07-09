@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://iecgwe4t4q5q"]
+
+[ext_resource type="Texture2D" uid="uid://ta0psadm6eti" path="res://World/Parallax/spikeSign.png" id="1_qn7od"]
+
+[node name="Spikesign" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(1, 0.49, 0.49, 1)
+position = Vector2(33, -105.99999)
+scale = Vector2(0.19306049, 0.1930605)
+texture = ExtResource("1_qn7od")
