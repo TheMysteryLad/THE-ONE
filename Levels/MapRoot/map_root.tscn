@@ -237,7 +237,6 @@ texture_scale = 24.28
 position = Vector2(6119.79, -3333.7278)
 rotation = -0.2617994
 scale = Vector2(2.0048065, 2.5221865)
-energy = 1.48
 texture = ExtResource("7_if0md")
 texture_scale = 24.28
 
@@ -254,7 +253,6 @@ texture_scale = 24.28
 position = Vector2(6845.252, -7071.5493)
 rotation = 0.5235988
 scale = Vector2(2.376123, 3.8961067)
-energy = 1.48
 texture = ExtResource("7_if0md")
 texture_scale = 24.28
 

@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=4 uid="uid://bnottuformspu"]
+[gd_scene load_steps=12 format=4 uid="uid://bnottuformspu"]
 
 [ext_resource type="PackedScene" uid="uid://4tcevt83wgvo" path="res://Entities/Player/player.tscn" id="4_s8cyd"]
 [ext_resource type="Texture2D" uid="uid://dfqvfudriopli" path="res://World/DemoTests/AbilitiesTest/block_black_32x32.png" id="5_se2g3"]
@@ -7,17 +7,6 @@
 [ext_resource type="PackedScene" uid="uid://1nvbpis6ox6i" path="res://World/Door/door.tscn" id="8_s0rt1"]
 [ext_resource type="PackedScene" uid="uid://bh1o2fpix7e0o" path="res://Entities/NPC/DroppableObject/droppable_object.tscn" id="8_s8cyd"]
 [ext_resource type="Texture2D" uid="uid://ffphshl6rjve" path="res://icon.svg" id="8_se2g3"]
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_s0rt1"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("8_se2g3")
-}],
-"loop": true,
-"name": &"Idle",
-"speed": 5.0
-}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s8cyd"]
 size = Vector2(128, 128)
@@ -65,8 +54,6 @@ shadow_color = Color(0.12900004, 0.030000009, 0.3, 0.38039216)
 [node name="NPC" parent="." node_paths=PackedStringArray("item_to_appear") instance=ExtResource("6_vxelx")]
 position = Vector2(304, 496)
 dialogue = ExtResource("7_478yv")
-sprite_frames = SubResource("SpriteFrames_s0rt1")
-sprite_offset = Vector2(36.41, -128.61)
 will_drop_item = true
 ticker_value_to_drop_at = 1
 dialogue_ticker_name = "brenda_ticker"
