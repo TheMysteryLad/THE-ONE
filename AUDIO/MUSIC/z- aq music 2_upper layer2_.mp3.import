@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cr1el0h7vhnaq"
+path="res://.godot/imported/z- aq music 2_upper layer2_.mp3-abef1abaa16e470dc3d6389d1363c019.mp3str"
+
+[deps]
+
+source_file="res://AUDIO/MUSIC/z- aq music 2_upper layer2_.mp3"
+dest_files=["res://.godot/imported/z- aq music 2_upper layer2_.mp3-abef1abaa16e470dc3d6389d1363c019.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

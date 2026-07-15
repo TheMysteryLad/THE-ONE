@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c1cw165tccppv"
+path="res://.godot/imported/z- aq sfx_street ambiance.mp3-c67e97ccaa8225023a0e04dfbea971b0.mp3str"
+
+[deps]
+
+source_file="res://AUDIO/SFX/z- aq sfx_street ambiance.mp3"
+dest_files=["res://.godot/imported/z- aq sfx_street ambiance.mp3-c67e97ccaa8225023a0e04dfbea971b0.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://s2ethq7tgb56"
+path="res://.godot/imported/z- aq sfx_bird ambiance.mp3-cd70a18192b9c58fd825d424d48d1c5f.mp3str"
+
+[deps]
+
+source_file="res://AUDIO/SFX/z- aq sfx_bird ambiance.mp3"
+dest_files=["res://.godot/imported/z- aq sfx_bird ambiance.mp3-cd70a18192b9c58fd825d424d48d1c5f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

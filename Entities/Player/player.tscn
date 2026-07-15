@@ -1,4 +1,4 @@
-[gd_scene load_steps=82 format=3 uid="uid://4tcevt83wgvo"]
+[gd_scene load_steps=84 format=3 uid="uid://4tcevt83wgvo"]
 
 [ext_resource type="Script" uid="uid://dbubxbk7ychjc" path="res://Entities/Player/player.gd" id="1_3uyv8"]
 [ext_resource type="Shader" uid="uid://c3wx4xe14mj62" path="res://UI/Shaders/motion_blur.gdshader" id="2_ppdlg"]
@@ -64,6 +64,8 @@
 [ext_resource type="Texture2D" uid="uid://vd30ttkwgvqj" path="res://Entities/Player/Sprites/Talk/001.png" id="46_ujhkw"]
 [ext_resource type="Texture2D" uid="uid://bbekjtnmjvryo" path="res://Entities/Player/Sprites/Wallclimb/007.png" id="47_v3uw3"]
 [ext_resource type="Texture2D" uid="uid://3kgos0dkgrrj" path="res://Entities/Player/Sprites/Talk/000.png" id="47_wqp1d"]
+[ext_resource type="AudioStream" uid="uid://bvth3hpx83uxi" path="res://AUDIO/SFX/z- aq sfx_jump.wav" id="58_bmqjx"]
+[ext_resource type="AudioStream" uid="uid://wlw6q471gxfy" path="res://AUDIO/SFX/z- aq sfx_dash2.wav" id="61_c2hx0"]
 [ext_resource type="AudioStream" uid="uid://b3gkh364i2p61" path="res://AUDIO/SFX/z- AQgrapple2.wav" id="62_vmpux"]
 [ext_resource type="AudioStream" uid="uid://c3uw4nft0de13" path="res://addons/dialogic/Example Assets/sound-effects/typing2.wav" id="66_wqp1d"]
 [ext_resource type="AudioStream" uid="uid://dsw5so0gl0dy7" path="res://AUDIO/SFX/z- AQflutterjump.wav" id="67_vmpux"]
@@ -449,6 +451,7 @@ script = ExtResource("18_pjcup")
 
 [node name="Flutter" type="AudioStreamPlayer2D" parent="Abilities/FlutterJump"]
 stream = ExtResource("67_vmpux")
+volume_db = -3.0
 
 [node name="Dash" type="Node2D" parent="Abilities" node_paths=PackedStringArray("sprite")]
 script = ExtResource("19_0poeq")
@@ -510,7 +513,7 @@ color = Color(0, 0.6833334, 1, 1)
 color_ramp = SubResource("Gradient_ujhkw")
 
 [node name="Dash" type="AudioStreamPlayer2D" parent="Abilities/Dash"]
-stream = ExtResource("67_vmpux")
+stream = ExtResource("61_c2hx0")
 
 [node name="GrappleShot" type="Node2D" parent="Abilities"]
 position = Vector2(0, -59)
@@ -633,7 +636,8 @@ volume_db = 1.685
 pitch_scale = 1.24
 
 [node name="Jump" type="AudioStreamPlayer2D" parent="SFX"]
-stream = ExtResource("67_vmpux")
+stream = ExtResource("58_bmqjx")
+volume_db = -3.0
 
 [node name="Talk" type="AudioStreamPlayer2D" parent="SFX"]
 

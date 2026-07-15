@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bororeiqlhp7j"
+path="res://.godot/imported/z- aq sfx_dash.wav-f2c4be4419a130ad4183f0d47c656555.sample"
+
+[deps]
+
+source_file="res://AUDIO/SFX/z- aq sfx_dash.wav"
+dest_files=["res://.godot/imported/z- aq sfx_dash.wav-f2c4be4419a130ad4183f0d47c656555.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

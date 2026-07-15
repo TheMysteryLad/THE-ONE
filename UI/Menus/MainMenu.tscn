@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://hafmcq74cyou" path="res://UI/Menus/JuicyButton/juicy_button.tscn" id="2_0cgh2"]
 [ext_resource type="Texture2D" uid="uid://cn4n0div65lmf" path="res://UI/Menus/radial_gradient.tres" id="3_fdfwc"]
 [ext_resource type="PackedScene" uid="uid://dunx4keosigd" path="res://UI/Menus/SettingsMenu/settings_menu.tscn" id="4_p5acq"]
-[ext_resource type="AudioStream" uid="uid://bboyicqkhohdt" path="res://AUDIO/MUSIC/z- aq boss music_.mp3" id="6_0fipa"]
+[ext_resource type="AudioStream" uid="uid://cr1el0h7vhnaq" path="res://AUDIO/MUSIC/z- aq music 2_upper layer2_.mp3" id="6_0fipa"]
 
 [sub_resource type="Gradient" id="Gradient_p5acq"]
 colors = PackedColorArray(2.5027991e-06, 0.97371894, 0.93425375, 1, 0.24149862, 0.46094376, 0, 1)
@@ -219,7 +219,6 @@ metadata/_edit_lock_ = true
 [node name="MenuMusic" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("6_0fipa")
 volume_db = -5.288
-pitch_scale = 0.55
 bus = &"Music"
 
 [connection signal="pressed" from="Nested/Menu/Options/NewGame" to="." method="_on_new_game_pressed"]
