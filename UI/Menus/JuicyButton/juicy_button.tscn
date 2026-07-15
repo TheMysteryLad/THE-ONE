@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://hafmcq74cyou"]
+[gd_scene load_steps=4 format=3 uid="uid://hafmcq74cyou"]
 
 [ext_resource type="Script" uid="uid://c27md3lbmjdug" path="res://UI/Menus/JuicyButton/juicy_button.gd" id="1_4rfo0"]
-[ext_resource type="AudioStream" uid="uid://dsw5so0gl0dy7" path="res://AUDIO/SFX/z- AQflutterjump.wav" id="2_stj6o"]
+[ext_resource type="AudioStream" uid="uid://3f7hi5a404n2" path="res://AUDIO/SFX/Cymatics - Shaker 1.wav" id="2_m3wm6"]
+[ext_resource type="AudioStream" uid="uid://ch77ix0crkfs6" path="res://AUDIO/SFX/Cymatics - Organics - Vase 5.wav" id="3_njrnj"]
 
 [node name="JuicyButton" type="Button"]
 mouse_default_cursor_shape = 2
@@ -9,10 +10,11 @@ text = "Text"
 script = ExtResource("1_4rfo0")
 
 [node name="Hover" type="AudioStreamPlayer2D" parent="."]
-stream = ExtResource("2_stj6o")
+stream = ExtResource("2_m3wm6")
 
 [node name="Click" type="AudioStreamPlayer2D" parent="."]
-stream = ExtResource("2_stj6o")
+stream = ExtResource("3_njrnj")
+pitch_scale = 0.75
 
 [connection signal="focus_entered" from="." to="." method="_on_focus_entered"]
 [connection signal="focus_exited" from="." to="." method="_on_focus_exited"]

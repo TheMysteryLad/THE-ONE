@@ -14,6 +14,7 @@ const Z__AQ_BOSS_MUSIC_ = preload("uid://bboyicqkhohdt")
 # 
 
 func _ready() -> void:
+	Audio.music.stop()
 	$MenuMusic.play()
 		#return
 	if !grabbed_focus:# and Input.is_action_just_pressed("jump") or Input.is_action_just_pressed("down") or Input.is_action_just_pressed("up"):
